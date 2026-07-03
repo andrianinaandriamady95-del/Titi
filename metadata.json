@@ -1,0 +1,6 @@
+{
+  "name": "Lucky Ravinala Casino",
+  "description": "Premium, casino-grade offline lottery draft and ticket management system with real-time analytics, LED visual displays, and high-energy immersive public broadcast mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

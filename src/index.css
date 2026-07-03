@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  
+  --color-casino-navy: #0A0F2C;
+  --color-casino-dark: #06091F;
+  --color-casino-gold: #D4AF37;
+  --color-casino-gold-light: #F3E5AB;
+  --color-casino-gold-dark: #AA7C11;
+  --color-casino-red: #E23636;
+  --color-casino-green: #00E676;
+  --color-casino-blue: #00B0FF;
+}
+
+/* Custom Casino LED Glass & Glowing Styles */
+@layer utilities {
+  .casino-glass {
+    background: rgba(10, 15, 44, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  
+  .casino-glass-dark {
+    background: rgba(6, 9, 31, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(212, 175, 55, 0.1);
+  }
+
+  .casino-glass-gold {
+    background: rgba(212, 175, 55, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+  }
+
+  .neon-border-gold {
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2), inset 0 0 10px rgba(212, 175, 55, 0.1);
+    border: 1px solid #D4AF37;
+  }
+
+  .neon-border-green {
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.3), inset 0 0 10px rgba(0, 230, 118, 0.15);
+    border: 1px solid #00E676;
+  }
+
+  .neon-border-red {
+    box-shadow: 0 0 10px rgba(226, 54, 54, 0.3), inset 0 0 10px rgba(226, 54, 54, 0.15);
+    border: 1px solid #E23636;
+  }
+
+  .neon-border-blue {
+    box-shadow: 0 0 10px rgba(0, 176, 255, 0.3), inset 0 0 10px rgba(0, 176, 255, 0.15);
+    border: 1px solid #00B0FF;
+  }
+
+  .text-neon-gold {
+    color: #D4AF37;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.6), 0 0 15px rgba(212, 175, 55, 0.3);
+  }
+
+  .text-neon-green {
+    color: #00E676;
+    text-shadow: 0 0 8px rgba(0, 230, 118, 0.6), 0 0 15px rgba(0, 230, 118, 0.3);
+  }
+
+  .text-neon-red {
+    color: #E23636;
+    text-shadow: 0 0 8px rgba(226, 54, 54, 0.6), 0 0 15px rgba(226, 54, 54, 0.3);
+  }
+
+  .text-neon-blue {
+    color: #00B0FF;
+    text-shadow: 0 0 8px rgba(0, 176, 255, 0.6), 0 0 15px rgba(0, 176, 255, 0.3);
+  }
+
+  .text-neon-white {
+    color: #F5F5F5;
+    text-shadow: 0 0 8px rgba(245, 245, 245, 0.5), 0 0 15px rgba(245, 245, 245, 0.2);
+  }
+
+  /* LED Scanlines effect */
+  .led-scanlines {
+    background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%, 
+      rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    position: relative;
+  }
+
+  .led-scanlines::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: radial-gradient(circle, transparent 40%, rgba(0,0,0,0.4) 100%);
+    pointer-events: none;
+  }
+
+  /* Blinking keyframes */
+  @keyframes led-flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+      opacity: 0.99;
+    }
+    20%, 24%, 55% {
+      opacity: 0.4;
+    }
+  }
+
+  .animate-led-flicker {
+    animation: led-flicker 4s infinite alternate;
+  }
+
+  @keyframes slow-pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.85;
+      transform: scale(0.98);
+    }
+  }
+
+  .animate-slow-pulse {
+    animation: slow-pulse 3s infinite ease-in-out;
+  }
+}
+
+/* Custom Scrollbar for casino list panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 15, 44, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.45);
+}
+
+/* Hide native controls on numbers input */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
